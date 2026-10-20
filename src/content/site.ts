@@ -117,6 +117,21 @@ export const obituarios = [
 ];
 
 /* -------------------------------------------------------------------------- */
+/* Cifras del producto                                                         */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Cifras que salen del propio producto, no de clientes. Si cambia el alcance
+ * (regímenes, indicadores, semanas de caja), actualiza también estas.
+ */
+export const cifras = [
+  { valor: 1, unidad: "vez", texto: "se digita cada venta. El resto del sistema se entera solo." },
+  { valor: 13, unidad: "semanas", texto: "de proyección de caja con lo que tienes por cobrar y por pagar." },
+  { valor: 4, unidad: "regímenes", texto: "tributarios soportados, de Pro Pyme a renta presunta." },
+  { valor: 5, unidad: "indicadores", texto: "del Banco Central actualizados cada mañana." },
+];
+
+/* -------------------------------------------------------------------------- */
 /* Problema                                                                    */
 /* -------------------------------------------------------------------------- */
 

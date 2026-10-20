@@ -1,6 +1,7 @@
 import { ModulosProvider } from "@/components/modulos-context";
 import { AiAgents } from "@/components/sections/ai-agents";
 import { Chile } from "@/components/sections/chile";
+import { Cifras } from "@/components/sections/cifras";
 import { Connected } from "@/components/sections/connected";
 import { Demo } from "@/components/sections/demo";
 import { Faq } from "@/components/sections/faq";
@@ -36,6 +37,7 @@ export default function Home() {
       <main id="contenido">
         <Hero />
         <ObituaryTicker />
+        <Cifras />
         <Problem />
         <TaglineReveal texto={lema} />
         <Modules />
