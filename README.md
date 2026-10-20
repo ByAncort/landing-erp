@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Landing Necronet ERP
 
-## Getting Started
-
-First, run the development server:
+Next.js 16 (App Router) + Tailwind CSS 4. Una sola página estática, con un endpoint para el formulario de demo.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000, muestra lo pendiente con la etiqueta "Por confirmar"
+npm run build    # producción: lo pendiente se oculta
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Dónde se edita
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Textos y datos:** `src/content/site.ts`. Todo el contenido está ahí, sección por sección.
+- **Contenido sin confirmar:** cada ítem con la propiedad `pendiente` se ve en desarrollo y se oculta en producción. Al confirmarlo, borra `pendiente`.
+- **Capturas reales:** copia los PNG a `public/capturas/` y pon su ruta en `site.capturas` (tablero, movimientos, transferencias, alertas). Mientras sean `null` se muestra una vista esquemática sin cifras.
+- **Variables de entorno:** ver `.env.example` (dominio, URL de agenda y webhook del formulario).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Fuentes del contenido
 
-## Learn More
+- `../setup-landing-necronet-erp.md`: mensajes, estructura y restricciones de la landing.
+- `erp_modular/spec/modulos/`: estado real del producto. Toda capacidad publicada sale de ahí.
 
-To learn more about Next.js, take a look at the following resources:
+## SEO incluido
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Metadatos y Open Graph (`src/app/layout.tsx`), imagen OG generada (`opengraph-image.tsx`), `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, JSON-LD de Organization, WebSite, WebPage, SoftwareApplication y FAQPage (`src/lib/seo.ts`), con `lang="es-CL"` y canonical.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Componentes de 21st.dev
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/components/ui/liquid-sculpture-hero.tsx`: hero de escultura de partículas (WebGL2) de guglielmogiannattasio.it. Adaptado:
+  - la imagen se ubica con CSS desde el primer pintado (CLS 0);
+  - el motor WebGL se crea con la primera interacción, porque en reposo dibuja lo mismo que la imagen;
+  - el teléfono descarga solo su imagen;
+  - el H1 se indexa con espacios entre líneas.
+  - **Imágenes:** se configuran en `hero.escultura` (`src/content/site.ts`) y hoy se sirven desde el CDN de 21st.dev. Si cambias la imagen, actualiza `fondoImagen` con el color plano de su fondo. Si no coincide, en reposo se ve un recuadro.
+- `src/components/ui/animated-beam.tsx`: Animated Beam de Magic UI, adaptado (SMIL en vez de framer-motion, sin colores llamativos, eje vertical en móvil).

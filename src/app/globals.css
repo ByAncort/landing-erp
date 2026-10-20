@@ -1,26 +1,289 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Sistema visual (skill landing-page-design):
+ * fondo claro y plano (papel cálido), una tipografía (Geist) más Geist Mono para datos,
+ * violeta del propio producto como único acento y movimiento con física de resorte.
+ */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fondos planos: papel cálido, secciones hundidas y tarjetas blancas */
+  --color-canvas: #f7f6f2;
+  --color-sunken: #efede6;
+  --color-card: #ffffff;
+  --color-frame: #f2f0ea;
+  --color-subtle: #e8e5dc;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-line: #e2dfd6;
+  --color-line-strong: #cbc7bb;
+
+  /* Texto */
+  --color-ink: #17150f;
+  --color-ink-soft: #55524a;
+  --color-ink-mute: #77736a;
+
+  /* Acento: el violeta de la interfaz del ERP */
+  --color-violet: #7c3aed;
+  --color-violet-hi: #6d28d9;
+  --color-accent: #6d28d9;
+
+  /* La lápida: granito oscuro sobre el papel */
+  --color-stone: #26241d;
+  --color-stone-ink: #ede9df;
+
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-rise: rise 1100ms var(--ease-fluid) both;
+  --animate-ticker: ticker 60s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(4rem);
+      filter: blur(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  :root {
+    color-scheme: light;
+    interpolate-size: allow-keywords;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Titular del hero: único degradado permitido, y solo sobre texto */
+@utility text-hero {
+  background-image: linear-gradient(90deg, #000000, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Botones y enlaces: respuesta física al presionar */
+@utility press {
+  transition-property: transform, background-color, border-color, color, box-shadow;
+  transition-duration: 700ms;
+  transition-timing-function: var(--ease-fluid);
+  &:active {
+    transform: scale(0.98);
+    transition-duration: 150ms;
+  }
+}
+
+/* Entrada al hacer scroll: lo activa <RevealObserver /> con IntersectionObserver */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(4rem);
+  filter: blur(12px);
+  transition:
+    opacity 900ms var(--ease-fluid),
+    transform 1100ms var(--ease-fluid),
+    filter 900ms var(--ease-fluid);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-visible] {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* Lema: cada palabra pasa de apagada a encendida al cruzar la línea de activación */
+.lema-palabra {
+  color: rgb(23 21 15 / 0.22);
+  transition: color 700ms var(--ease-fluid);
+}
+
+.lema-palabra[data-on] {
+  color: var(--color-ink);
+}
+
+/* Registro de eventos de la factura: cada línea aparece en orden */
+.registro-linea {
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition:
+    opacity 700ms var(--ease-fluid),
+    transform 700ms var(--ease-fluid);
+  transition-delay: calc(var(--i) * 450ms + 200ms);
+}
+
+[data-visible] .registro-linea {
+  opacity: 1;
+  transform: none;
+}
+
+/* Dashboard del hero: se endereza a medida que sube con el scroll (CSS scroll driven, sin JS) */
+.inclinado {
+  transform: perspective(1600px) rotateX(8deg);
+}
+
+@supports (animation-timeline: view()) {
+  .inclinado {
+    animation: enderezar linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+@keyframes enderezar {
+  from {
+    transform: perspective(1600px) rotateX(18deg) scale(0.94);
+  }
+  to {
+    transform: perspective(1600px) rotateX(0deg) scale(1);
+  }
+}
+
+/* Odómetro: cada columna de dígitos rueda hasta su valor */
+.odo-ventana {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+}
+
+.odo-columna {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1600ms var(--ease-fluid);
+  transition-delay: calc(var(--i) * 60ms + 300ms);
+}
+
+[data-visible] .odo-columna {
+  transform: translateY(calc(var(--d) * -1lh));
+}
+
+/* Tachar y reemplazar: la línea se dibuja y luego entra el texto nuevo */
+.tachado-antes {
+  color: var(--color-ink);
+  text-decoration-line: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: transparent;
+  transition:
+    text-decoration-color 900ms var(--ease-fluid) 300ms,
+    color 700ms var(--ease-fluid) 600ms;
+}
+
+[data-visible] .tachado-antes {
+  color: var(--color-ink-mute);
+  text-decoration-color: var(--color-accent);
+}
+
+.tachado-despues {
+  opacity: 0;
+  transform: translateY(1rem);
+  filter: blur(8px);
+  transition:
+    opacity 900ms var(--ease-fluid) 1100ms,
+    transform 900ms var(--ease-fluid) 1100ms,
+    filter 900ms var(--ease-fluid) 1100ms;
+}
+
+[data-visible] .tachado-despues {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+/* FAQ con <details>: accesible sin JS, indexable y animado donde el navegador lo soporta */
+details.faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition:
+    block-size 700ms var(--ease-fluid),
+    content-visibility 700ms allow-discrete;
+}
+
+details.faq[open]::details-content {
+  block-size: auto;
+}
+
+details.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  .registro-linea,
+  .tachado-despues {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  .inclinado {
+    animation: none;
+    transform: none;
+  }
+
+  .odo-columna,
+  .tachado-antes {
+    transition: none;
+  }
+
+  .animate-rise,
+  .animate-ticker {
+    animation: none;
+  }
+
+  details.faq::details-content,
+  .lema-palabra {
+    transition: none;
+  }
 }
