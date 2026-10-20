@@ -95,6 +95,7 @@ export const hero = {
   titulo: ["Tu planilla tuvo", "una buena vida.", "Déjala descansar."],
   subtitulo:
     "Necronet ERP junta inventario, ventas, compras, contabilidad e impuestos en un solo sistema. Una venta descuenta el stock, genera el asiento y entra al libro del mes sin que nadie la vuelva a digitar.",
+  microcopy: "Sin instalar nada. Funciona desde el navegador.",
   prueba: ["Propuesta de F29 cada mes", "Cuadratura con el RCV", "UF, UTM y dólar del Banco Central"],
   lapida: {
     archivo: "ventas_2026_FINAL_v7(2).xlsx",

@@ -33,6 +33,13 @@
   --color-stone: #26241d;
   --color-stone-ink: #ede9df;
 
+  /* Noche: el hero y los bloques de cierre. Negro cálido, plano. */
+  --color-night: #131209;
+  --color-night-line: #2e2b22;
+  --color-night-ink: #ede9df;
+  --color-night-soft: #a8a396;
+  --color-lilac: #c4b5fd;
+
   --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
 
   --animate-rise: rise 1100ms var(--ease-fluid) both;
@@ -109,6 +116,14 @@
 /* Titular del hero: único degradado permitido, y solo sobre texto */
 @utility text-hero {
   background-image: linear-gradient(90deg, #000000, #666666);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Titular sobre fondo de noche: blanco hacia gris */
+@utility text-hero-night {
+  background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
