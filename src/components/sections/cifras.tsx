@@ -6,7 +6,7 @@ import { reveal } from "@/lib/reveal";
 export function Cifras() {
   return (
     <section aria-label="El producto en cifras" className="pt-24">
-      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-12 px-4 sm:px-6 lg:grid-cols-4">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 sm:px-6 lg:grid-cols-4">
         {cifras.map((c, i) => (
           <div key={c.unidad} {...reveal(i * 100)} className="rounded-2xl border border-line bg-card p-6">
             <dt className="sr-only">

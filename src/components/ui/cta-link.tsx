@@ -2,13 +2,31 @@ import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-type Variante = "primario" | "secundario";
+type Variante = "primario" | "secundario" | "brillante";
 
-export const botonPrimario =
-  "press group inline-flex items-center justify-center gap-2 rounded-full bg-violet px-3 py-2 text-base font-semibold whitespace-nowrap text-white shadow-[0_1px_2px_rgb(23_21_15/0.12)] hover:bg-violet-hi hover:shadow-[0_0_0_4px_rgb(124_58_237/0.25)]";
+/*
+ * Botones del tema Necro: cápsula hueso con texto de tinta (el principal) y cápsula de borde
+ * fino (el secundario), como en landing-necro.
+ */
+const base =
+  "press group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium whitespace-nowrap";
 
-export const botonSecundario =
-  "press group inline-flex items-center justify-center gap-2 rounded-full border border-line-strong px-3 py-2 text-base font-semibold whitespace-nowrap text-ink hover:border-ink-soft hover:bg-card";
+/** Hueso sobre tinta: el elemento más visible de la pantalla. */
+export const botonPrimario = cn(
+  base,
+  "bg-ink text-canvas hover:bg-ink/85 hover:ring-4 hover:ring-ink/10 focus-visible:outline-ink",
+);
+
+/** En el tema oscuro el botón brillante es el mismo principal; se mantiene el nombre para el hero y la barra. */
+export const botonBrillante = botonPrimario;
+
+export const botonSecundario = cn(base, "border border-ink/20 text-ink hover:border-ink/50 hover:bg-ink/5");
+
+const variantes: Record<Variante, string> = {
+  primario: botonPrimario,
+  secundario: botonSecundario,
+  brillante: botonBrillante,
+};
 
 export function CtaLink({
   href = site.ctaUrl,
@@ -26,7 +44,7 @@ export function CtaLink({
     <a
       href={href}
       {...(externo ? { target: "_blank", rel: "noopener" } : {})}
-      className={cn(variante === "primario" ? botonPrimario : botonSecundario, "pl-4", className)}
+      className={cn(variantes[variante], "pl-4", className)}
     >
       {children}
       <ArrowRight

@@ -25,19 +25,24 @@ export function AiAgents() {
                 {...reveal(i * 120)}
                 className="flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors duration-700 ease-fluid hover:border-line-strong"
               >
-                <span className="grid size-10 place-items-center rounded-xl bg-violet/15 text-accent">
+                <span className="grid size-10 place-items-center rounded-xl bg-brand/15 text-accent">
                   <Icono aria-hidden="true" className="size-6" />
                 </span>
                 <h3 className="mt-8 text-xl font-semibold tracking-tight text-ink">{item.titulo}</h3>
                 <p className="mt-4 text-ink-soft">{item.texto}</p>
                 {"campos" in item && item.campos && (
-                  <ul aria-label="Campos que lee" className="mt-6 flex flex-wrap gap-2">
+                  <>
+                    {item.etiquetaCampos && (
+                      <p className="mt-6 text-xs tracking-[0.2em] text-ink-mute uppercase">{item.etiquetaCampos}</p>
+                    )}
+                    <ul aria-label={item.etiquetaCampos ?? "Campos que lee"} className={item.etiquetaCampos ? "mt-3 flex flex-wrap gap-2" : "mt-6 flex flex-wrap gap-2"}>
                     {item.campos.map((c) => (
                       <li key={c} className="rounded-full bg-subtle px-3 py-1 font-mono text-xs text-ink-soft">
                         {c}
                       </li>
                     ))}
-                  </ul>
+                    </ul>
+                  </>
                 )}
                 <PendingBadge motivo={item.pendiente} className="mt-6 self-start" />
               </li>

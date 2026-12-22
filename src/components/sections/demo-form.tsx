@@ -153,7 +153,7 @@ export function DemoForm({
                 key={m.id}
                 className={cn(
                   "press flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
-                  marcado ? "border-violet bg-violet/15 text-ink" : "border-line-strong text-ink-soft hover:text-ink",
+                  marcado ? "border-brand bg-brand/15 text-ink" : "border-line-strong text-ink-soft hover:text-ink",
                 )}
               >
                 <input type="checkbox" name="modulos" value={m.id} checked={marcado} onChange={() => alternar(m.id)} className="sr-only" />

@@ -61,7 +61,7 @@ function Cuerpo({ m }: { m: Modulo }) {
   return (
     <div className="flex flex-col">
       <div className="flex items-center justify-between gap-4">
-        <span className="grid size-10 place-items-center rounded-xl bg-violet/15 text-accent">
+        <span className="grid size-10 place-items-center rounded-xl bg-brand/15 text-accent">
           <Icono aria-hidden="true" className="size-6" />
         </span>
         {m.incluido && (

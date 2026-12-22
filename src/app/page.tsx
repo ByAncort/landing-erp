@@ -2,6 +2,7 @@ import { ModulosProvider } from "@/components/modulos-context";
 import { AiAgents } from "@/components/sections/ai-agents";
 import { Chile } from "@/components/sections/chile";
 import { Cifras } from "@/components/sections/cifras";
+import { Comparison } from "@/components/sections/comparison";
 import { Connected } from "@/components/sections/connected";
 import { Demo } from "@/components/sections/demo";
 import { Faq } from "@/components/sections/faq";
@@ -45,9 +46,11 @@ export default function Home() {
         <Connected />
         <AiAgents />
         <Chile />
+        {/* Después de mostrar todo el producto: el contraste, y luego las objeciones (seguridad, esfuerzo) antes del precio */}
+        <Comparison />
+        <Trust />
         <Implementation />
         <Pricing />
-        <Trust />
         <Faq />
         <Demo />
       </main>

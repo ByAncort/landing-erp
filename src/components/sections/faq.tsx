@@ -12,8 +12,8 @@ export function Faq() {
     <section id="preguntas" aria-labelledby="preguntas-titulo" className="py-24">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div {...reveal()}>
-          <Etiqueta numero="10">{faq.etiqueta}</Etiqueta>
-          <h2 id="preguntas-titulo" className="mt-4 text-4xl font-semibold tracking-tight text-ink">
+          <Etiqueta numero="11">{faq.etiqueta}</Etiqueta>
+          <h2 id="preguntas-titulo" className="mt-6 font-display text-5xl leading-none font-medium tracking-[-0.01em] text-ink">
             {faq.titulo}
           </h2>
           <p className="mt-6 text-ink-soft">

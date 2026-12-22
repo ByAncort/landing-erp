@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { botonPrimario } from "@/components/ui/cta-link";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -10,9 +11,15 @@ export type NavItem = { href: string; texto: string };
 
 const retrasos = ["delay-100", "delay-150", "delay-200", "delay-250", "delay-300", "delay-350", "delay-400"];
 
+/**
+ * Barra con el estilo de landing-necro: NECRONET espaciado a la izquierda, enlaces en ceniza
+ * y el botón como cápsula de borde fino. Transparente sobre el hero y tinta translúcida con
+ * borde en cuanto se baja. La sección actual se marca con una línea de brasa bajo el enlace.
+ */
 export function SiteHeader({ nav }: { nav: NavItem[] }) {
   const [abierto, setAbierto] = useState(false);
   const [actual, setActual] = useState<string | null>(null);
+  const [sobreOscuro, setSobreOscuro] = useState(true);
 
   // Sección actual: IntersectionObserver sobre las secciones del menú, nunca un listener de scroll.
   useEffect(() => {
@@ -30,6 +37,20 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
   }, [nav]);
 
   useEffect(() => {
+    // Toda la página es oscura: la barra es transparente solo mientras se está arriba del todo
+    // (marcador [data-tope] del hero). Apenas el contenido pasa por debajo, toma fondo y borde.
+    const tope = document.querySelector("[data-tope]");
+    if (!tope) {
+      // Página sin marcador: la barra parte con fondo (en el próximo cuadro, fuera del render del efecto).
+      const id = requestAnimationFrame(() => setSobreOscuro(false));
+      return () => cancelAnimationFrame(id);
+    }
+    const io = new IntersectionObserver(([e]) => setSobreOscuro(Boolean(e?.isIntersecting)));
+    io.observe(tope);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!abierto) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setAbierto(false);
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -44,21 +65,35 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
     };
   }, [abierto]);
 
+  const oscuro = sobreOscuro && !abierto;
+
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-4">
-      <div className="pointer-events-auto relative z-10 mx-auto mt-6 flex w-max max-w-full items-center gap-6 rounded-full border border-line-strong/70 bg-canvas/70 py-2 pr-2 pl-4 shadow-[0_8px_32px_rgb(23_21_15/0.08)] backdrop-blur-xl">
-        <a href="#inicio" className="rounded-full" onClick={() => setAbierto(false)}>
+    <header className="fixed inset-x-0 top-0 z-50">
+      {/* Fondo de la barra en su propia capa: un backdrop-filter en <header> encerraría al menú móvil */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute inset-0 border-b transition-colors duration-700 ease-fluid",
+          oscuro ? "border-transparent bg-transparent" : "border-line bg-canvas/80 backdrop-blur-xl",
+        )}
+      />
+
+      <div className="relative z-10 mx-auto flex h-16 max-w-6xl items-center gap-8 px-4 sm:px-6">
+        <a href="#inicio" className="rounded-md" onClick={() => setAbierto(false)}>
           <Logo />
         </a>
 
-        <nav aria-label="Principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Principal" className="mx-auto hidden h-full lg:block">
+          <ul className="flex h-full items-center gap-8">
             {nav.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="h-full">
                 <a
                   href={item.href}
                   aria-current={actual === item.href ? "location" : undefined}
-                  className="press block rounded-full px-3 py-2 text-sm text-ink-soft hover:text-ink aria-[current]:bg-subtle aria-[current]:text-ink"
+                  className={cn(
+                    "relative flex h-full items-center text-sm text-ink-mute transition-colors duration-700 ease-fluid hover:text-ink aria-[current]:text-ink",
+                    "after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:scale-x-0 after:bg-ember after:transition-transform after:duration-700 after:ease-fluid aria-[current]:after:scale-x-100",
+                  )}
                 >
                   {item.texto}
                 </a>
@@ -67,13 +102,19 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
-          <a href={site.ctaUrl} className={cn(botonPrimario, "hidden px-4 text-sm sm:inline-flex")}>
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <ThemeToggle />
+          <a
+            href={site.ctaUrl}
+            className="press hidden rounded-full border border-ink/20 px-4 py-2 text-sm text-ink hover:border-ink/50 hover:bg-ink/5 sm:inline-flex"
+          >
             {site.ctaTexto}
           </a>
           <button
             type="button"
-            className="press relative grid size-10 place-items-center rounded-full hover:bg-subtle lg:hidden"
+            className={cn(
+              "press relative grid size-10 place-items-center rounded-full hover:bg-ink/5 lg:hidden",
+            )}
             aria-expanded={abierto}
             aria-controls="menu-movil"
             aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
@@ -102,7 +143,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
         id="menu-movil"
         inert={!abierto}
         className={cn(
-          "fixed inset-0 bg-white/80 backdrop-blur-3xl transition-opacity duration-700 ease-fluid lg:hidden",
+          "fixed inset-0 bg-canvas/90 backdrop-blur-3xl transition-opacity duration-700 ease-fluid lg:hidden",
           abierto ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >
@@ -115,7 +156,7 @@ export function SiteHeader({ nav }: { nav: NavItem[] }) {
                   onClick={() => setAbierto(false)}
                   aria-current={actual === item.href ? "location" : undefined}
                   className={cn(
-                    "block py-2 text-4xl font-semibold tracking-tight text-ink transition-all duration-700 ease-fluid aria-[current]:text-accent",
+                    "block py-2 font-display text-5xl font-medium text-ink transition-all duration-700 ease-fluid aria-[current]:text-accent",
                     abierto ? cn("translate-y-0 opacity-100", retrasos[i]) : "translate-y-12 opacity-0",
                   )}
                 >

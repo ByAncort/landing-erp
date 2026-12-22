@@ -10,7 +10,7 @@ export function Implementation() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="implementacion-titulo"
-          numero="07"
+          numero="09"
           etiqueta={implementacion.etiqueta}
           titulo={implementacion.titulo}
           texto={

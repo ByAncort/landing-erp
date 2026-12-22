@@ -17,11 +17,11 @@ export function Connected() {
         {/* Registro de eventos: las líneas aparecen en orden cuando el bloque entra en pantalla */}
         <figure
           {...reveal()}
-          className="mt-16 rounded-3xl border border-night-line bg-night p-2 shadow-[0_32px_96px_rgb(23_21_15/0.18)]"
+          className="mt-16 rounded-3xl border border-night-line bg-night p-2 shadow-[0_32px_96px_rgb(0_0_0/0.5)]"
         >
           <div className="flex items-center justify-between gap-4 px-4 py-3">
             <p className="flex items-center gap-2 font-mono text-xs text-night-soft">
-              <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-emerald-400 motion-reduce:animate-none" />
+              <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-ember motion-reduce:animate-none" />
               registro de actividad · factura N° 1042
             </p>
             <p className="font-mono text-xs text-night-soft">ejemplo</p>
@@ -37,20 +37,20 @@ export function Connected() {
                 <span aria-hidden="true" className="hidden text-night-soft/60 sm:block">
                   {`09:41:${String(12 + i * 3).padStart(2, "0")}`}
                 </span>
-                <span className="text-lilac">{r.modulo}</span>
+                <span className="text-brand-soft">{r.modulo}</span>
                 <span className="text-night-ink">{r.texto}</span>
               </li>
             ))}
             <li
-              className="registro-linea flex items-center gap-2 pt-4 text-emerald-300"
+              className="registro-linea flex items-center gap-2 pt-4 text-night-ink"
               style={{ "--i": conectado.registro.length } as React.CSSProperties}
             >
               Digitado a mano: 0 veces
-              <span aria-hidden="true" className="h-4 w-2 animate-pulse bg-emerald-300 motion-reduce:animate-none" />
+              <span aria-hidden="true" className="h-4 w-2 animate-pulse bg-ember motion-reduce:animate-none" />
             </li>
           </ol>
           <figcaption className="sr-only">
-            Ejemplo de lo que registra el sistema al emitir una factura: despacho de stock, asiento contable, libro de ventas y tablero.
+            Ejemplo de lo que registra el sistema al emitir una factura: despacho de stock, asiento contable, envío al SII con folio, libro de ventas y tablero.
           </figcaption>
         </figure>
 

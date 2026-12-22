@@ -28,7 +28,7 @@ export function ModulePicker({
                 key={m.id}
                 className={cn(
                   "press flex cursor-pointer items-start gap-4 rounded-2xl border p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
-                  marcado ? "border-violet bg-violet/10" : "border-line bg-card hover:border-line-strong",
+                  marcado ? "border-brand bg-brand/10" : "border-line bg-card hover:border-line-strong",
                 )}
               >
                 <input type="checkbox" checked={marcado} onChange={() => alternar(m.id)} className="sr-only" />
@@ -36,7 +36,7 @@ export function ModulePicker({
                   aria-hidden="true"
                   className={cn(
                     "mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border transition-colors duration-700 ease-fluid",
-                    marcado ? "border-violet bg-violet text-white" : "border-line-strong",
+                    marcado ? "border-brand bg-brand text-white" : "border-line-strong",
                   )}
                 >
                   {marcado && <Check weight="bold" className="size-3" />}

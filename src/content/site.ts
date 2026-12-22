@@ -2,7 +2,8 @@
  * Todo el contenido de la landing vive aquí.
  *
  * Fuente: setup-landing-necronet-erp.md (mensajes y estructura) contrastado con
- * erp_modular/spec/modulos (estado real del producto al 2026-10).
+ * erp_modular/spec/modulos (estado real del producto al 2026-12-03: facturación electrónica ante
+ * el SII, módulo de soporte y tasas de la Ley 21.850 ya implementados).
  *
  * Voz: seca, chilena y con humor negro sobre las planillas (Necro + net). El humor va en
  * titulares y remates; las afirmaciones sobre el producto son literales y verificables.
@@ -41,7 +42,7 @@ export const site = {
   seo: {
     titulo: "Necronet ERP: ERP modular en la nube para empresas en Chile",
     descripcion:
-      "ERP hecho en Chile: inventario por bodega, ventas, compras, contabilidad, libro de compras y ventas y propuesta de F29 en un solo sistema modular.",
+      "ERP hecho en Chile: factura electrónica ante el SII, inventario por bodega, ventas, compras, contabilidad, libro de compras y ventas y propuesta de F29 en un solo sistema modular.",
     ogTitulo: "Tu planilla tuvo una buena vida. Déjala descansar.",
     ogDescripcion:
       "Necronet ERP: inventario, ventas, compras, contabilidad e impuestos en un solo sistema, hecho en Chile.",
@@ -61,24 +62,27 @@ export const site = {
 } as const;
 
 /**
- * Capturas reales del ERP (spec/capturas, 2026-10-18), con datos de ejemplo de la organización
- * interna. No usar 02 (muestra un nombre real) ni 11 (muestra stock negativo de datos importados).
+ * Capturas del ERP actual (rama dev, tema claro, 2026-12-22) a 1440 x 900 con densidad 2. Los
+ * datos son de ejemplo y los nombres de clientes y proveedores son inventados: ninguna cifra es de
+ * una empresa real. El reloj de la captura quedó fijo en el jueves 17-12-2026 a las 10:42.
+ * El nombre de archivo lleva el mes: al cambiar una captura, cambia también la URL, y así ni el
+ * caché de imágenes de Next ni el del navegador siguen mostrando la anterior.
  */
 export const capturas = {
   tablero: {
-    src: "/capturas/tablero.png",
-    alt: "Resumen general de Necronet ERP: ventas, compras, resultado, saldos por cobrar y por pagar, valor del inventario y gráfico mensual de ventas contra compras",
+    src: "/capturas/tablero-2026-12.png",
+    alt: "Resumen general de Necronet ERP: ventas netas, resultado, saldo por cobrar y caja disponible, indicadores de compras e inventario, gráfico mensual de ventas, compras y resultado, y antigüedad de la cobranza",
   },
   contabilidad: {
-    src: "/capturas/contabilidad.png",
-    alt: "Panel contable con ingresos, gastos, resultado del período, composición de gastos e ingresos por cuenta",
+    src: "/capturas/contabilidad-2026-12.png",
+    alt: "Panel contable con caja y bancos de hoy, F29 por declarar, cobranza vencida, resultado del año, obligaciones pendientes con el SII y alertas tributarias",
   },
   caja: {
-    src: "/capturas/caja.png",
-    alt: "Proyección de caja a 13 semanas con saldo de hoy, entradas y salidas previstas y el punto más bajo del período",
+    src: "/capturas/caja-2026-12.png",
+    alt: "Proyección de caja a 13 semanas con saldo de hoy, entradas y salidas previstas, gráfico del saldo semana a semana y el punto más bajo del período",
   },
   f29: {
-    src: "/capturas/f29.png",
+    src: "/capturas/f29-2026-12.png",
     alt: "Borrador del Formulario 29 con IVA a pagar, PPM, total a pagar y la determinación del IVA del período",
   },
   ancho: 2880,
@@ -89,19 +93,41 @@ export const capturas = {
 /* Hero                                                                        */
 /* -------------------------------------------------------------------------- */
 
+/*
+ * Por qué el titular lidera con competencia y no con humor (2026-12):
+ * el humor sube la simpatía (calidez) pero no la percepción de competencia, y en una compra
+ * de alto riesgo como un ERP manda la competencia. El remate de la planilla se mudó al lema
+ * (sección grande a mitad de página), donde llega después del dolor y funciona mejor.
+ * "Cuadra" es la palabra que un contador quiere oír: números que calzan solos.
+ */
+export type Lapida = { archivo: string; fechas: string; epitafio: string };
+
+/*
+ * Lápida viva del hero: cada pocos segundos entierra otra planilla. Son nombres de archivo que
+ * cualquier pyme tiene en su computador, y reconocer el propio es lo que hace que alguien se
+ * detenga. Los epitafios se ríen de la planilla, nunca de quien la armó.
+ */
+const lapidas: Lapida[] = [
+  { archivo: "ventas_2026_FINAL_v7(2).xlsx", fechas: "2019 · 2026", epitafio: "Murió de doble digitación. Cumplió su ciclo." },
+  { archivo: "stock_real_REAL.xlsx", fechas: "2021 · 2026", epitafio: "Nunca coincidió con la bodega." },
+  { archivo: "cuadratura_IVA_sept_ok_ahora_si.xlsx", fechas: "2020 · 2026", epitafio: "Cuadró una vez. Nadie supo cómo." },
+  { archivo: "F29_borrador_v3_revisar.xlsx", fechas: "2022 · 2026", epitafio: "Se fue sin que nadie la revisara." },
+  { archivo: "inventario_bodega2_NO_TOCAR.xlsx", fechas: "2018 · 2026", epitafio: "Alguien la tocó." },
+];
+
 export const hero = {
   etiqueta: "ERP modular · hecho en Chile",
   // Cada elemento es una línea del titular: los cortes caen donde cambia la idea.
-  titulo: ["Tu planilla tuvo", "una buena vida.", "Déjala descansar."],
+  titulo: ["Vendes una vez.", "Todo lo demás", "cuadra solo."],
   subtitulo:
-    "Necronet ERP junta inventario, ventas, compras, contabilidad e impuestos en un solo sistema. Una venta descuenta el stock, genera el asiento y entra al libro del mes sin que nadie la vuelva a digitar.",
-  microcopy: "Sin instalar nada. Funciona desde el navegador.",
-  prueba: ["Propuesta de F29 cada mes", "Cuadratura con el RCV", "UF, UTM y dólar del Banco Central"],
-  lapida: {
-    archivo: "ventas_2026_FINAL_v7(2).xlsx",
-    fechas: "2019 · 2026",
-    epitafio: "Murió de doble digitación. La extrañará solo quien la armó.",
-  },
+    "Necronet ERP junta inventario, ventas, compras, contabilidad e impuestos en un solo sistema. Cada factura sale timbrada al SII, descuenta el stock, genera su asiento y entra al libro del mes. La propuesta de F29 sale de ahí.",
+  // Reversión de riesgo real: si se suspende la suscripción, la cuenta queda en modo lectura.
+  microcopy: "Sin instalar nada. Si un día te vas, tu historial sigue disponible.",
+  prueba: ["Factura electrónica SII", "Propuesta de F29 cada mes", "Cuadratura con el RCV"],
+  // La primera es la que se ve sin JavaScript y en la imagen para redes sociales.
+  lapida: lapidas[0],
+  lapidas,
+  desliza: "Desliza",
 };
 
 /** Cinta de "obituarios": nombres de archivo que cualquier pyme reconoce. */
@@ -161,8 +187,11 @@ export const problema = {
     "Y las alternativas tampoco calzan: un ERP corporativo es caro y lento de implementar, y el software local se quedó corto.",
 };
 
-/** Sección de frase grande (se ilumina palabra por palabra al hacer scroll). */
-export const lema = "Vendes una vez. El stock, el asiento contable, el libro de ventas y tu F29 se enteran solos.";
+/**
+ * Sección de frase grande (se ilumina palabra por palabra al hacer scroll).
+ * Llega justo después de "Así muere un cierre de mes": es el remate del problema.
+ */
+export const lema = "Tu planilla tuvo una buena vida. Ya es hora de dejarla descansar.";
 
 /* -------------------------------------------------------------------------- */
 /* Módulos                                                                     */
@@ -194,8 +223,8 @@ export const modulos: Modulo[] = [
     nombre: "Ventas y facturación",
     beneficio: "Del presupuesto al cobro en un solo flujo.",
     detalle:
-      "Cotizaciones que se envían por correo con PDF y, una vez aceptadas, se convierten en factura. Pagos parciales, notas de crédito y débito, y reportes por cliente y por producto.",
-    alcance: ["Cotizaciones", "Facturación", "Notas de crédito y débito", "Pagos y cobranza", "Reportes de ventas"],
+      "Cotizaciones que se envían por correo con PDF y, una vez aceptadas, se convierten en factura electrónica con folio del SII. Pagos parciales, notas de crédito y débito, y reportes por cliente y por producto.",
+    alcance: ["Cotizaciones", "Factura electrónica SII", "Boletas", "Notas de crédito y débito", "Pagos y cobranza", "Reportes de ventas"],
   },
   {
     id: "compras",
@@ -292,6 +321,7 @@ export const conectado = {
     { modulo: "Ventas", texto: "Factura N° 1042 emitida · Ferretería Los Aromos SpA" },
     { modulo: "Inventario", texto: "Despacho: 120 un. Cinta embalaje 48 mm · Bodega Quilicura / Disponible" },
     { modulo: "Contabilidad", texto: "Asiento #3187: Clientes 1.428.731 · Ventas 1.200.614 · IVA débito 228.117" },
+    { modulo: "SII", texto: "DTE 33 folio 1042 timbrado, firmado y enviado al SII" },
     { modulo: "Impuestos", texto: "Libro de ventas de octubre: 1 documento nuevo" },
     { modulo: "Tablero", texto: "Ventas del mes y saldo por cobrar actualizados" },
   ],
@@ -303,7 +333,7 @@ export const conectado = {
     {
       accion: "Emites una factura de venta",
       resultado:
-        "Se descuenta el stock de cada línea, se publica el asiento (Clientes contra Ventas e IVA débito) y la factura entra al libro de ventas del mes.",
+        "Se descuenta el stock de cada línea, se publica el asiento (Clientes contra Ventas e IVA débito), la factura sale al SII con folio y firma, y entra al libro de ventas del mes.",
     },
     {
       accion: "Marcas una orden de compra como recibida",
@@ -328,6 +358,8 @@ export const conectado = {
 /* Inteligencia artificial                                                     */
 /* -------------------------------------------------------------------------- */
 
+type ItemIa = { titulo: string; texto: string; campos?: string[]; etiquetaCampos?: string } & Pendiente;
+
 export const ia = {
   etiqueta: "Inteligencia artificial",
   titulo: "La IA digita por ti. No firma por ti.",
@@ -344,25 +376,35 @@ export const ia = {
       texto:
         "En el panel contable, la IA comenta los cálculos que ya hizo el sistema y señala dónde hay montos en juego. No calcula impuestos ni agrega cifras propias.",
     },
+    // Disponible (confirmado 2026-12). Alcance según integraciones-ia-mcp.md y las herramientas del código.
     {
       titulo: "Tu asistente de IA conectado al ERP",
       texto:
-        "Conecta Claude, ChatGPT u otro asistente compatible con MCP para preguntar por el stock bajo, la cobranza pendiente o el estado de resultados, y para dejar borradores de cotizaciones y órdenes de compra. Trabaja con los mismos permisos de tu usuario.",
-      pendiente: "Servidor MCP implementado pero apagado (MCP_ENABLED=false). Activarlo exige publicar la versión 1.1 de los documentos legales",
+        "Pregúntale por el stock bajo, la cobranza pendiente, el estado de resultados o la propuesta de F29, y pídele borradores de cotizaciones y órdenes de compra para que los revises. Usa los permisos de tu usuario, y el administrador ve qué hizo cada aplicación y puede desconectarla.",
+      campos: ["Claude", "ChatGPT", "Claude Code", "Cursor", "VS Code"],
+      etiquetaCampos: "Asistentes compatibles",
     },
-  ] satisfies ({ titulo: string; texto: string; campos?: string[] } & Pendiente)[],
+  ] as ItemIa[],
 };
 
 /* -------------------------------------------------------------------------- */
 /* Hecho para Chile                                                            */
 /* -------------------------------------------------------------------------- */
 
+// Tipado explícito: hoy ningún ítem está pendiente, pero el mecanismo sigue disponible.
+type ItemChile = { titulo: string; texto: string } & Pendiente;
+
 export const chile = {
   etiqueta: "Hecho en Chile",
   titulo: "Habla SII de nacimiento",
   texto:
-    "El módulo contable prepara lo que pide el SII cada mes y cada año a partir de lo que ya registraste. La declaración la presentas tú o tu contador; el sistema no envía nada por su cuenta.",
+    "Cada factura sale al SII al emitirla, y el módulo contable prepara lo que pide el SII cada mes y cada año a partir de lo que ya registraste. Las declaraciones las presentas tú o tu contador.",
   items: [
+    {
+      titulo: "Facturación electrónica",
+      texto:
+        "Facturas afectas y exentas, boletas y notas de crédito y débito con folio, timbre y firma. Ves en la misma factura si el SII la aceptó, la reparó o la rechazó.",
+    },
     { titulo: "Libro de Compras y Ventas", texto: "Del período, en el formato que pide el SII y listo para exportar." },
     {
       titulo: "Cuadratura con el RCV",
@@ -374,7 +416,7 @@ export const chile = {
     },
     {
       titulo: "Renta anual",
-      texto: "Renta líquida imponible, impuesto de primera categoría y proyección del F22, con el origen de cada línea.",
+      texto: "Renta líquida imponible, impuesto de primera categoría con las tasas de la Ley 21.850 y proyección del F22, con el origen de cada línea.",
     },
     { titulo: "Activo fijo", texto: "Depreciación normal, acelerada o instantánea, con su asiento del ejercicio." },
     {
@@ -382,12 +424,7 @@ export const chile = {
       texto: "Pro Pyme General (14 D N°3), Pro Pyme Transparente (14 D N°8), Semi Integrado (14 A) y renta presunta.",
     },
     { titulo: "RUT en el SII", texto: "Al crear un cliente o proveedor, la razón social y los giros se traen desde el SII." },
-    {
-      titulo: "Facturación electrónica",
-      texto: "Emisión de facturas, boletas y notas como documentos tributarios electrónicos ante el SII.",
-      pendiente: "No implementado: faltan folios CAF, firma XML y envío al SII (facturacion.md)",
-    },
-  ] satisfies ({ titulo: string; texto: string } & Pendiente)[],
+  ] as ItemChile[],
   indicadores: ["UF", "UTM", "Dólar observado", "Euro", "IPC"],
   indicadoresTexto: "Desde el Banco Central, actualizados cada mañana.",
 };
@@ -398,7 +435,8 @@ export const chile = {
 
 export const implementacion = {
   etiqueta: "Implementación",
-  titulo: "El funeral lo organizamos nosotros",
+  // Paso de alto riesgo para el cliente: aquí va competencia, no chiste.
+  titulo: "Lo implementamos nosotros. Tú sigues vendiendo.",
   texto: "La implementación la hace el equipo de Necronet junto a tu empresa. Tú sigues operando mientras tanto.",
   // [pendiente] plazo estimado, p. ej. "6 a 10 semanas". Si es null no se muestra.
   plazoEstimado: null as string | null,
@@ -409,7 +447,7 @@ export const implementacion = {
     },
     {
       titulo: "Configuración",
-      texto: "Datos de tu empresa, bodegas y subinventarios, roles y permisos, y tus formatos de cotización y factura.",
+      texto: "Datos de tu empresa, bodegas y subinventarios, roles y permisos, tus formatos de cotización y factura, y la facturación electrónica con tu certificado y tus folios del SII.",
     },
     {
       titulo: "Carga de datos",
@@ -431,7 +469,7 @@ export const precios = {
   etiqueta: "Precios",
   titulo: "Pagas por los módulos que usas",
   texto:
-    "Cada plan define qué módulos incluye y cuántos usuarios, productos, clientes y bodegas admite. Marca los que te interesan y te preparamos una cotización.",
+    "Cada plan define qué módulos incluye y cuántos usuarios, productos, clientes y bodegas admite, con pago mensual o anual. Marca los que te interesan y te preparamos una cotización.",
   cta: "Cotizar estos módulos",
 };
 
@@ -460,6 +498,10 @@ export const confianza = {
       texto: "Si la suscripción se suspende, tu equipo sigue entrando y consultando todo en modo lectura.",
     },
     {
+      titulo: "Tu certificado digital, cifrado",
+      texto: "El certificado y las claves de la facturación electrónica quedan cifrados y no se pueden volver a descargar. Un respaldo robado no alcanza para facturar a nombre de tu empresa.",
+    },
+    {
       titulo: "Alojamiento y respaldos",
       texto: "Por definir: proveedor de nube, región y frecuencia de respaldos.",
       pendiente: "Definir y publicar alojamiento y política de respaldos",
@@ -470,6 +512,61 @@ export const confianza = {
 /* -------------------------------------------------------------------------- */
 /* FAQ                                                                         */
 /* -------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------- */
+/* Comparación                                                                 */
+/* -------------------------------------------------------------------------- */
+
+/*
+ * "Somos los mejores" se demuestra, no se declara: una tabla contra las dos alternativas
+ * reales (planillas y ERP corporativo) hace el contraste por el lector.
+ * Se compara contra categorías, no contra marcas, y la planilla gana donde de verdad gana
+ * (puesta en marcha): un mensaje que reconoce lo bueno del otro lado es más creíble.
+ * La columna "ERP corporativo" generaliza lo que ya dice la sección de problema
+ * ("caro y lento de implementar"). Valídala con ventas antes de publicar.
+ */
+export type Marca = "si" | "parcial" | "no";
+export type Celda = { marca: Marca; texto: string };
+
+export const comparacion = {
+  etiqueta: "Comparación",
+  // Una línea por idea en escritorio.
+  titulo: ["Más control que una planilla.", "Menos peso que un ERP corporativo."],
+  texto: "Lo que un ERP grande hace bien, a la medida de una empresa que opera en Chile.",
+  columnas: { planilla: "Planillas", corporativo: "ERP corporativo", necronet: "Necronet ERP" },
+  filas: [
+    {
+      criterio: "Cada venta se digita",
+      planilla: { marca: "no", texto: "Tres veces: factura, stock y libro" },
+      corporativo: { marca: "si", texto: "Una vez" },
+      necronet: { marca: "si", texto: "Una vez" },
+    },
+    {
+      criterio: "Factura electrónica, libros y F29",
+      planilla: { marca: "no", texto: "Otro sistema, y los libros a mano" },
+      corporativo: { marca: "parcial", texto: "Según la localización" },
+      necronet: { marca: "si", texto: "Integrados, desde tus propios documentos" },
+    },
+    {
+      criterio: "Stock por bodega",
+      planilla: { marca: "no", texto: "Alguien tiene que ir a contar" },
+      corporativo: { marca: "si", texto: "En el momento" },
+      necronet: { marca: "si", texto: "En el momento y sin stock negativo" },
+    },
+    {
+      criterio: "Puesta en marcha",
+      planilla: { marca: "si", texto: "Inmediata" },
+      corporativo: { marca: "no", texto: "Meses de consultoría" },
+      necronet: { marca: "si", texto: "Con nuestro equipo, sin detener tu operación" },
+    },
+    {
+      criterio: "Cómo pagas",
+      planilla: { marca: "parcial", texto: "Con horas de digitación" },
+      corporativo: { marca: "no", texto: "Por el paquete completo" },
+      necronet: { marca: "si", texto: "Solo por los módulos que usas" },
+    },
+  ] satisfies { criterio: string; planilla: Celda; corporativo: Celda; necronet: Celda }[],
+};
 
 export const faq = {
   etiqueta: "Preguntas",
@@ -496,6 +593,11 @@ export const faq = {
         "Sí. Puedes crear un rol de contador con permisos sobre contabilidad e impuestos, sin acceso a lo que no le corresponde.",
     },
     {
+      pregunta: "¿Puedo conectar ChatGPT o Claude al ERP?",
+      respuesta:
+        "Sí. En Mi perfil copias la dirección del ERP para tu asistente y la autorizas en una pantalla del propio sistema. El asistente consulta y deja borradores con los mismos permisos de tu usuario, y lo desconectas cuando quieras.",
+    },
+    {
       pregunta: "¿Puedo usar mis propios formatos de cotización y factura?",
       respuesta:
         "Sí. Subes tu plantilla en Word con los campos marcados y el sistema genera los PDF con tu formato. Si no subes una, usa la estándar.",
@@ -515,8 +617,8 @@ export const faq = {
     },
     {
       pregunta: "¿Emite facturas electrónicas ante el SII?",
-      respuesta: "Por definir: hoy el timbraje electrónico (folios, firma y envío al SII) no está implementado.",
-      pendiente: "Decidir cómo comunicarlo hasta que exista el timbraje",
+      respuesta:
+        "Sí. Facturas afectas y exentas, boletas y notas de crédito y débito, en pesos. Activas la integración con tu certificado digital y los folios que autoriza el SII, y desde ahí cada documento sale al SII al emitirlo. El sistema te avisa si el certificado está por vencer o quedan pocos folios. La factura de compra y los documentos de exportación todavía no se emiten como electrónicos.",
     },
     {
       pregunta: "¿Cuánto demora la implementación?",
@@ -530,8 +632,9 @@ export const faq = {
     },
     {
       pregunta: "¿Qué soporte incluye?",
-      respuesta: "Por definir: canales, horarios y tiempos de respuesta.",
-      pendiente: "Definir soporte",
+      // [pendiente] horarios y tiempos de respuesta: agrégalos aquí cuando se definan.
+      respuesta:
+        "Desde el mismo sistema, en Ayuda y soporte, reportas un error, propones una mejora o haces una consulta, y sigues la respuesta ahí. Cada respuesta te llega también por correo, y una cuenta suspendida igual puede escribir.",
     },
   ] satisfies ({ pregunta: string; respuesta: string } & Pendiente)[],
 };

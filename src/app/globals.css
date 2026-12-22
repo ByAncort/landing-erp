@@ -1,49 +1,79 @@
 @import "tailwindcss";
 
+/* claro:… aplica solo en modo claro (para lo que no se resuelve cambiando tokens) */
+@custom-variant claro (&:where([data-tema="claro"], [data-tema="claro"] *));
+
 /*
- * Sistema visual (skill landing-page-design):
- * fondo claro y plano (papel cálido), una tipografía (Geist) más Geist Mono para datos,
- * violeta del propio producto como único acento y movimiento con física de resorte.
+ * Sistema visual: tema "Necro", copiado de la landing corporativa de Necronet (landing-necro,
+ * localhost:5173) a pedido del dueño (2026-12). Toda la página es oscura.
+ * - Paleta: tinta #08080a (fondo), hueso #ece7dc (texto), ceniza #8f8a7f (texto secundario)
+ *   y brasa #b3202c (resplandor, puntos y rellenos). Para texto rojo se usa una brasa más clara
+ *   (#ef5f5f), porque la original solo llega a 3:1 sobre el fondo.
+ * - Tipografía: Cormorant Garamond para titulares (con remate en cursiva) y Geist para el resto.
+ *   La original usa Inter; se mantiene Geist porque la guía del proyecto prohíbe Inter.
+ * - El resplandor rojo y el grano del hero vienen del tema y rompen dos reglas de la guía
+ *   (fondos sin degradado, sin cursiva, una sola tipografía): se aceptan porque los pidió el dueño.
+ * - Los nombres de los tokens se mantienen: canvas es el fondo, ink el texto, aunque ahora el
+ *   fondo sea oscuro y el texto claro.
+ * Contraste WCAG: texto 16,2:1, ink-soft 8,9:1, ink-mute 5,4:1, acento rojo 5,7:1, botón 16:1.
+ *
+ * Modo claro (html[data-tema="claro"], más abajo): el mismo tema en blanco neutro y moderno.
+ * Fondo #fafafa, tarjetas blancas, texto #0a0a0b, mismo rojo brasa. La lápida se invierte:
+ * mármol oscuro con letras claras. Contraste: texto 19:1, ink-soft 10:1, ink-mute 6:1,
+ * rojo 6,4:1, botón 19:1. (Una primera versión en papel hueso #f3efe6 se descartó por crema.)
+ *
+ * Paletas probadas antes (claras, con hero oscuro), por si se vuelve a ellas:
+ * - Azul marino: canvas #f6f8fb, ink #0f1b2d, brand #1d4ed8, night #0b1626, brand-soft #60a5fa.
+ * - Verde contable: canvas #f6f8f7, ink #0c1a15, brand #047857, night #0a2b22, brand-soft #34d399.
  */
 @theme {
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-cormorant), "Times New Roman", Georgia, serif;
 
-  /* Fondos planos: papel cálido, secciones hundidas y tarjetas blancas */
-  --color-canvas: #f7f6f2;
-  --color-sunken: #efede6;
-  --color-card: #ffffff;
-  --color-frame: #f2f0ea;
-  --color-subtle: #e8e5dc;
+  /* Fondos: tinta, con secciones y tarjetas apenas más claras */
+  --color-canvas: #08080a;
+  --color-sunken: #0e0e11;
+  --color-card: #131316;
+  --color-frame: #16161a;
+  --color-subtle: #1c1c21;
 
-  --color-line: #e2dfd6;
-  --color-line-strong: #cbc7bb;
+  /* Líneas: hueso al 10% y al 20% sobre la tinta */
+  --color-line: #1f1e1f;
+  --color-line-strong: #363534;
 
-  /* Texto */
-  --color-ink: #17150f;
-  --color-ink-soft: #55524a;
-  --color-ink-mute: #77736a;
+  /* Texto: hueso y ceniza */
+  --color-ink: #ece7dc;
+  --color-ink-soft: #b8b3a8;
+  --color-ink-mute: #8f8a7f;
 
-  /* Acento: el violeta de la interfaz del ERP */
-  --color-violet: #7c3aed;
-  --color-violet-hi: #6d28d9;
-  --color-accent: #6d28d9;
+  /* Brasa: rellenos y decoración; acento es la brasa clara para texto */
+  --color-ember: #b3202c;
+  --color-brand: #b3202c;
+  --color-brand-hi: #8f1922;
+  --color-accent: #ef5f5f;
 
-  /* La lápida: granito oscuro sobre el papel */
-  --color-stone: #26241d;
-  --color-stone-ink: #ede9df;
+  /* Verificado: hueso (el tema no tiene verde) */
+  --color-ok: #ece7dc;
+  --color-ok-night: #ece7dc;
 
-  /* Noche: el hero y los bloques de cierre. Negro cálido, plano. */
-  --color-night: #131209;
-  --color-night-line: #2e2b22;
-  --color-night-ink: #ede9df;
-  --color-night-soft: #a8a396;
-  --color-lilac: #c4b5fd;
+  /* La lápida: mármol hueso con letras de tinta */
+  --color-stone: #1c1c21;
+  --color-stone-ink: #ece7dc;
+
+  /* Noche: el hero. Es la misma tinta del resto de la página. */
+  --color-night: #08080a;
+  --color-night-line: #1f1e1f;
+  --color-night-ink: #ece7dc;
+  --color-night-soft: #8f8a7f;
+  --color-brand-soft: #ef5f5f;
+  --color-brand-soft-hi: #ffffff;
 
   --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
 
   --animate-rise: rise 1100ms var(--ease-fluid) both;
   --animate-ticker: ticker 60s linear infinite;
+  --animate-desliza: desliza 2.4s var(--ease-fluid) infinite;
 
   @keyframes rise {
     from {
@@ -63,11 +93,86 @@
       transform: translateX(-50%);
     }
   }
+
+  /* Indicador "Desliza": la línea se llena y se vacía hacia la derecha, como invitando a seguir */
+  @keyframes desliza {
+    0% {
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    50% {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+    51% {
+      transform: scaleX(1);
+      transform-origin: right;
+    }
+    100% {
+      transform: scaleX(0);
+      transform-origin: right;
+    }
+  }
+
+  /* Núcleo de brasa que respira (del tema Necro) */
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+  }
+}
+
+/*
+ * Modo claro. Sobrescribe los mismos tokens, así que cada utilidad (bg-canvas, text-ink/60...)
+ * cambia sola. El atributo lo pone el script del <head> antes de pintar (ver layout.tsx) y el
+ * botón del navbar (ThemeToggle). Sin JavaScript, la página queda en oscuro.
+ */
+:root[data-tema="claro"] {
+  color-scheme: light;
+
+  /* Blanco neutro, sin tono crema: página casi blanca y tarjetas blancas encima */
+  --color-canvas: #fafafa;
+  --color-sunken: #f4f4f5;
+  --color-card: #ffffff;
+  --color-frame: #f4f4f5;
+  --color-subtle: #ececee;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+
+  --color-ink: #0a0a0b;
+  --color-ink-soft: #3f3f46;
+  --color-ink-mute: #5f5f68;
+
+  /* Sobre blanco la brasa original ya contrasta (6,4:1), así que sirve también para texto */
+  --color-ember: #b3202c;
+  --color-brand: #b3202c;
+  --color-brand-hi: #8f1922;
+  --color-accent: #b3202c;
+
+  --color-ok: #0a0a0b;
+  --color-ok-night: #0a0a0b;
+
+  /* La lápida se invierte: mármol oscuro (stone-ink) con letras del color del fondo (night) */
+  --color-stone: #ececee;
+  --color-stone-ink: #18181b;
+
+  --color-night: #fafafa;
+  --color-night-line: #e4e4e7;
+  --color-night-ink: #0a0a0b;
+  --color-night-soft: #5f5f68;
+  --color-brand-soft: #b3202c;
+  --color-brand-soft-hi: #0a0a0b;
 }
 
 @layer base {
   :root {
-    color-scheme: light;
+    color-scheme: dark;
     interpolate-size: allow-keywords;
   }
 
@@ -85,7 +190,7 @@
   }
 
   ::selection {
-    background: var(--color-violet);
+    background: var(--color-ember);
     color: #fff;
   }
 
@@ -113,20 +218,10 @@
   }
 }
 
-/* Titular del hero: único degradado permitido, y solo sobre texto */
-@utility text-hero {
-  background-image: linear-gradient(90deg, #000000, #666666);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Titular sobre fondo de noche: blanco hacia gris */
-@utility text-hero-night {
-  background-image: linear-gradient(90deg, #ffffff, #9b9b9b);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+/* Grano fino para que el fondo oscuro no se vea plano (del tema Necro) */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
 }
 
 /* Botones y enlaces: respuesta física al presionar */
@@ -160,7 +255,7 @@
 
 /* Lema: cada palabra pasa de apagada a encendida al cruzar la línea de activación */
 .lema-palabra {
-  color: rgb(23 21 15 / 0.22);
+  color: color-mix(in oklab, var(--color-ink) 18%, transparent);
   transition: color 700ms var(--ease-fluid);
 }
 
@@ -293,7 +388,8 @@ details.faq summary::-webkit-details-marker {
   }
 
   .animate-rise,
-  .animate-ticker {
+  .animate-ticker,
+  .animate-desliza {
     animation: none;
   }
 

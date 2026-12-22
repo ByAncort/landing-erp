@@ -32,7 +32,7 @@ export function TaglineReveal({ texto }: { texto: string }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p
           ref={ref}
-          className="max-w-[680px] text-4xl font-semibold tracking-tight sm:text-5xl lg:max-w-4xl lg:text-6xl"
+          className="max-w-[680px] font-display text-5xl leading-tight font-medium sm:text-6xl lg:max-w-4xl lg:text-7xl"
         >
           {palabras.map((p, i) => (
             <span key={i}>

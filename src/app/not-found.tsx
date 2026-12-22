@@ -17,7 +17,7 @@ export default function NotFound() {
 
       <div className="my-auto max-w-[680px] py-24">
         <p className="animate-rise font-mono text-xs tracking-wide text-accent uppercase">Error 404</p>
-        <h1 className="text-hero mt-6 animate-rise text-5xl font-semibold tracking-tight [animation-delay:100ms] sm:text-7xl">
+        <h1 className="mt-6 animate-rise font-display text-6xl font-medium text-ink [animation-delay:100ms] sm:text-8xl">
           Esta página descansa en paz.
         </h1>
         <p className="mt-8 animate-rise text-lg text-ink-soft [animation-delay:250ms]">

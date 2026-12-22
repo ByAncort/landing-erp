@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { problema } from "@/content/site";
 import { reveal } from "@/lib/reveal";
@@ -19,14 +20,27 @@ export function Problem() {
             <li
               key={d.titulo}
               {...reveal(i * 120)}
-              className="flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors duration-700 ease-fluid hover:border-line-strong"
+              className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card p-6"
             >
+
               <div className="flex items-baseline justify-between gap-4 border-b border-dashed border-line-strong pb-4 font-mono text-xs uppercase">
-                <span className="text-ink-mute">Certificado N° 0{i + 1}</span>
-                <span className="text-accent">{d.causa}</span>
+                <span className="text-ink-mute">Certificado de defunción</span>
+                <span className="text-ink-mute">N° 0{i + 1}</span>
               </div>
               <h3 className="mt-8 text-2xl font-semibold tracking-tight text-ink">{d.titulo}</h3>
               <p className="mt-4 text-ink-soft">{d.texto}</p>
+              <p className="mt-8 flex items-center justify-between gap-4 pt-4 text-xs text-ink-mute">
+                <span className="font-mono uppercase">Causa</span>
+                <span
+                  className={cn(
+                    "rounded-md border-2 border-accent/70 px-2 py-1 font-mono font-medium tracking-wide text-accent uppercase",
+                    "transition-transform duration-700 ease-fluid group-hover:scale-105",
+                    i % 2 === 0 ? "-rotate-3 group-hover:-rotate-6" : "rotate-2 group-hover:rotate-6",
+                  )}
+                >
+                  {d.causa}
+                </span>
+              </p>
             </li>
           ))}
         </ol>

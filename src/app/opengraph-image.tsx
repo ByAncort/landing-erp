@@ -20,17 +20,17 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           alignItems: "center",
           padding: "64px 72px",
-          background: "#f7f6f2",
-          color: "#17150f",
+          background: "#08080a",
+          color: "#ece7dc",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", height: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div style={{ display: "flex", flexWrap: "wrap", width: 50, gap: 6 }}>
-              {celda("#17150f")}
-              {celda("#7c3aed")}
-              {celda("#17150f")}
-              {celda("#17150f", 0.25)}
+              {celda("#ece7dc")}
+              {celda("#b3202c")}
+              {celda("#ece7dc")}
+              {celda("#ece7dc", 0.25)}
             </div>
             <div style={{ display: "flex", fontSize: 34, fontWeight: 600 }}>necronet</div>
           </div>
@@ -43,7 +43,7 @@ export default function OpengraphImage() {
             ))}
           </div>
 
-          <div style={{ display: "flex", fontSize: 24, color: "#55524a" }}>
+          <div style={{ display: "flex", fontSize: 24, color: "#8f8a7f" }}>
             Inventario · Ventas · Compras · Contabilidad · Impuestos · Hecho en Chile
           </div>
         </div>
@@ -56,8 +56,8 @@ export default function OpengraphImage() {
             width: 260,
             padding: "56px 24px 36px",
             borderRadius: "130px 130px 12px 12px",
-            background: "#26241d",
-            color: "#ede9df",
+            background: "#ece7dc",
+            color: "#08080a",
             transform: "rotate(-3deg)",
             textAlign: "center",
           }}

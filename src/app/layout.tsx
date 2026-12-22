@@ -1,13 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/content/site";
 import { datosEstructuradosSitio } from "@/lib/seo";
+import { scriptTema } from "@/lib/tema";
 import { jsonLd } from "@/lib/utils";
 import "./globals.css";
 
 const geist = Geist({
   variable: "--font-geist",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Titulares del tema Necro: serifa clásica, con su cursiva para los remates.
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -64,13 +74,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#131209",
-  colorScheme: "light",
+  // Barra del navegador en el color de fondo de cada modo (según la preferencia del sistema)
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#08080a" },
+  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang={site.idioma} className={`${geist.variable} ${geistMono.variable}`}>
+    // data-tema lo corrige el script del <head> antes de pintar; suppressHydrationWarning acepta ese cambio
+    <html
+      lang={site.idioma}
+      data-tema="oscuro"
+      suppressHydrationWarning
+      className={`${geist.variable} ${geistMono.variable} ${cormorant.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+      </head>
       <body className="min-h-dvh">
         {/* Sin JavaScript no hay IntersectionObserver: todo se muestra de entrada */}
         <noscript>

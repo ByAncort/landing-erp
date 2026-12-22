@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 /**
  * Marca gigante en semitono, cortada por el borde inferior (inspiración: 21st.dev
  * "Halftone Wordmark Footer"). Los puntos se apartan del puntero con resortes y se tiñen
- * de violeta al moverse. Solo anima mientras está en pantalla y algo se mueve.
+ * de brasa al moverse. Solo anima mientras está en pantalla y algo se mueve. El color de reposo
+ * es el del texto del tema (--color-ink), así que funciona en modo claro y oscuro.
  */
 export function HalftoneWordmark({ texto, className }: { texto: string; className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -29,6 +30,15 @@ export function HalftoneWordmark({ texto, className }: { texto: string; classNam
     let puntero: { x: number; y: number } | null = null;
     let raf = 0;
     let visible = false;
+    // Color de reposo (texto del tema) y de movimiento (brasa)
+    let base: [number, number, number] = [236, 231, 220];
+    const BRASA: [number, number, number] = [179, 32, 44];
+
+    function leerColor() {
+      const hex = getComputedStyle(document.documentElement).getPropertyValue("--color-ink").trim();
+      const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+      if (m) base = [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)];
+    }
 
     function construir() {
       const familia = getComputedStyle(document.body).fontFamily;
@@ -78,11 +88,11 @@ export function HalftoneWordmark({ texto, className }: { texto: string; classNam
       ctx!.clearRect(0, 0, ancho, alto);
       for (const p of puntos) {
         const t = Math.min(1, Math.hypot(p.ox, p.oy) / 14);
-        // tinta (#17150f) → violeta (#7c3aed) según cuánto se desplazó
-        const r = Math.round(23 + (124 - 23) * t);
-        const g = Math.round(21 + (58 - 21) * t);
-        const b = Math.round(15 + (237 - 15) * t);
-        ctx!.fillStyle = `rgba(${r},${g},${b},${0.24 + 0.66 * t})`;
+        // color del texto → brasa según cuánto se desplazó
+        const r = Math.round(base[0] + (BRASA[0] - base[0]) * t);
+        const g = Math.round(base[1] + (BRASA[1] - base[1]) * t);
+        const b = Math.round(base[2] + (BRASA[2] - base[2]) * t);
+        ctx!.fillStyle = `rgba(${r},${g},${b},${0.14 + 0.76 * t})`;
         ctx!.beginPath();
         ctx!.arc(p.x + p.ox, p.y + p.oy, p.r, 0, Math.PI * 2);
         ctx!.fill();
@@ -142,9 +152,17 @@ export function HalftoneWordmark({ texto, className }: { texto: string; classNam
     });
 
     document.fonts.ready.then(() => {
+      leerColor();
       construir();
       ro.observe(canvas);
     });
+
+    // Al cambiar entre claro y oscuro se relee el color y se redibuja
+    const tema = new MutationObserver(() => {
+      leerColor();
+      dibujar();
+    });
+    tema.observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
 
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerleave", onLeave);
@@ -153,6 +171,7 @@ export function HalftoneWordmark({ texto, className }: { texto: string; classNam
       cancelAnimationFrame(resizeRaf);
       io.disconnect();
       ro.disconnect();
+      tema.disconnect();
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerleave", onLeave);
     };

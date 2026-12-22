@@ -16,14 +16,14 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#17150f",
+          background: "#08080a",
         }}
       >
         <div style={{ display: "flex", flexWrap: "wrap", width: 116, gap: 12 }}>
-          {celda("#ede9df")}
-          {celda("#7c3aed")}
-          {celda("#ede9df")}
-          {celda("#ede9df", 0.35)}
+          {celda("#ece7dc")}
+          {celda("#b3202c")}
+          {celda("#ece7dc")}
+          {celda("#ece7dc", 0.35)}
         </div>
       </div>
     ),

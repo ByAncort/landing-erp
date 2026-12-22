@@ -13,8 +13,8 @@ export function Demo() {
         className="mx-auto grid max-w-6xl grid-cols-1 gap-12 rounded-3xl border border-line-strong bg-card p-6 sm:p-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16"
       >
         <div>
-          <Etiqueta numero="11">{demo.etiqueta}</Etiqueta>
-          <h2 id="demo-titulo" className="mt-4 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
+          <Etiqueta numero="12">{demo.etiqueta}</Etiqueta>
+          <h2 id="demo-titulo" className="mt-6 font-display text-5xl leading-none font-medium tracking-[-0.01em] text-ink sm:text-6xl">
             {demo.titulo}
           </h2>
           <p className="mt-6 max-w-md text-lg text-ink-soft">{demo.texto}</p>

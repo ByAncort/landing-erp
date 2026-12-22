@@ -61,7 +61,7 @@ function VistaBodega() {
                 </dd>
               </div>
               <div aria-hidden="true" className="mt-2 h-2 overflow-hidden rounded-full bg-subtle">
-                <div className="h-full rounded-full bg-violet" style={{ width: `${(z.unidades / total) * 100}%` }} />
+                <div className="h-full rounded-full bg-brand" style={{ width: `${(z.unidades / total) * 100}%` }} />
               </div>
             </div>
           ))}
