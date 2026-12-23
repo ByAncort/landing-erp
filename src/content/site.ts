@@ -36,6 +36,8 @@ export const site = {
   // [pendiente] URL de agenda (Calendly, HubSpot, etc.). Si no se define, los CTA van al formulario.
   ctaUrl: process.env.NEXT_PUBLIC_CTA_URL || "#demo",
   ctaTexto: "Solicitar demo",
+  // Manual del ERP, público. Se escribe y se versiona en erp_modular (spec/modulos/manual.md).
+  manualUrl: "https://erp.necronet.cl/manual",
   locale: "es_CL",
   idioma: "es-CL",
 
@@ -545,6 +547,11 @@ export const implementacion = {
       texto: "Cada persona recibe su invitación por correo y empieza a operar con su rol. La planilla queda en paz.",
     },
   ],
+  manual: {
+    titulo: "Lee el manual antes de decidir",
+    texto: "Cada pantalla explicada con capturas y pasos. Es público: no necesitas una cuenta.",
+    enlace: "Ver el manual",
+  },
 };
 
 /* -------------------------------------------------------------------------- */
@@ -708,7 +715,7 @@ export const faq = {
     {
       pregunta: "¿Emite facturas electrónicas ante el SII?",
       respuesta:
-        "Sí. Facturas afectas y exentas, boletas y notas de crédito y débito, en pesos. Activas la integración con tu certificado digital y los folios que autoriza el SII, y desde ahí cada documento sale al SII al emitirlo. El sistema te avisa si el certificado está por vencer o quedan pocos folios. La factura de compra y los documentos de exportación todavía no se emiten como electrónicos.",
+        "Sí. Facturas afectas y exentas, boletas, guías de despacho, notas de crédito y débito, facturas de compra y documentos de exportación. Activas la integración con tu certificado digital y los folios que autoriza el SII, y desde ahí cada documento sale al SII al emitirlo. El sistema te avisa si el certificado está por vencer o quedan pocos folios.",
     },
     {
       pregunta: "¿Cuánto demora la implementación?",

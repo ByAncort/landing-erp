@@ -1,7 +1,8 @@
+import { CtaLink } from "@/components/ui/cta-link";
 import { Screenshot } from "@/components/ui/screenshot";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Tachado } from "@/components/ui/tachado";
-import { implementacion } from "@/content/site";
+import { implementacion, site } from "@/content/site";
 import { reveal } from "@/lib/reveal";
 
 export function Implementation() {
@@ -30,6 +31,16 @@ export function Implementation() {
             </li>
           ))}
         </ol>
+
+        <div {...reveal()} className="mt-4 flex flex-col items-start justify-between gap-6 rounded-2xl border border-line p-6 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="text-xl font-semibold tracking-tight text-ink">{implementacion.manual.titulo}</h3>
+            <p className="mt-2 text-ink-soft">{implementacion.manual.texto}</p>
+          </div>
+          <CtaLink href={site.manualUrl} variante="secundario" className="shrink-0">
+            {implementacion.manual.enlace}
+          </CtaLink>
+        </div>
 
         {/* Lo primero que ve el equipo cuando ya no hay planilla: la caja de las próximas semanas */}
         <div {...reveal()} className="mt-16 grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_2fr] lg:gap-12">

@@ -33,6 +33,11 @@ export function SiteFooter({ nav }: { nav: NavItem[] }) {
               </li>
             ))}
             <li>
+              <a href={site.manualUrl} target="_blank" rel="noopener" className="rounded-sm transition-colors duration-700 ease-fluid hover:text-ink">
+                Manual
+              </a>
+            </li>
+            <li>
               <a href={site.ctaUrl} className="rounded-sm transition-colors duration-700 ease-fluid hover:text-ink">
                 {site.ctaTexto}
               </a>
