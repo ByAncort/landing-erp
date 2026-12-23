@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Servidor mínimo para la imagen de Docker (.next/standalone).
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

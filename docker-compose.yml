@@ -1,0 +1,21 @@
+name: landing-necronet
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Falta NEXT_PUBLIC_SITE_URL en .env}
+        NEXT_PUBLIC_CTA_URL: ${NEXT_PUBLIC_CTA_URL:-}
+    environment:
+      DEMO_WEBHOOK_URL: ${DEMO_WEBHOOK_URL:-}
+    # Solo local: hacia internet publica el nginx del host. El ERP ya usa 8080, 9000, 9090 y 3001.
+    ports:
+      - "127.0.0.1:${LANDING_PORT:-3100}:3000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3

@@ -23,3 +23,13 @@ npm run build    # producción: lo pendiente se oculta
 ## SEO incluido
 
 Metadatos y Open Graph (`src/app/layout.tsx`), imagen OG generada (`opengraph-image.tsx`), `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, JSON-LD de Organization, WebSite, WebPage, SoftwareApplication y FAQPage (`src/lib/seo.ts`), con `lang="es-CL"` y canonical.
+
+## Despliegue
+
+Docker en el servidor, publicado en https://necronet.cl por el nginx del host (igual que el ERP). Desde la carpeta del repo en el servidor:
+
+```bash
+bash deploy/deploy.sh
+```
+
+El script crea `.env` si falta, levanta la landing en `127.0.0.1:3100`, activa el sitio en nginx y pide el certificado con Certbot. Para actualizar: `git pull` y el mismo comando. También hay que ejecutarlo tras cambiar `.env`.

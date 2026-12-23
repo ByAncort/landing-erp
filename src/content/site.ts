@@ -32,9 +32,9 @@ export const site = {
   nombre: "Necronet ERP", // [pendiente] nombre definitivo del producto
   empresa: "Necronet",
   // [pendiente] dominio definitivo. Defínelo en NEXT_PUBLIC_SITE_URL.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://necronet.cl").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://necronet.cl").replace(/\/$/, ""),
   // [pendiente] URL de agenda (Calendly, HubSpot, etc.). Si no se define, los CTA van al formulario.
-  ctaUrl: process.env.NEXT_PUBLIC_CTA_URL ?? "#demo",
+  ctaUrl: process.env.NEXT_PUBLIC_CTA_URL || "#demo",
   ctaTexto: "Solicitar demo",
   locale: "es_CL",
   idioma: "es-CL",
