@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
+import { AnclasLimpias } from "@/components/ui/anclas-limpias";
 import { site } from "@/content/site";
 import { datosEstructuradosSitio } from "@/lib/seo";
 import { scriptTema } from "@/lib/tema";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         {children}
+        <AnclasLimpias />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(datosEstructuradosSitio())} />
       </body>
     </html>
