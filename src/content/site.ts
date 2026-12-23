@@ -40,7 +40,7 @@ export const site = {
   idioma: "es-CL",
 
   seo: {
-    titulo: "Necronet ERP: ERP modular en la nube para empresas en Chile",
+    titulo: "Necronet: ERP modular en la nube para empresas en Chile",
     descripcion:
       "ERP hecho en Chile: factura electrónica ante el SII, inventario por bodega, ventas, compras, contabilidad, libro de compras y ventas y propuesta de F29 en un solo sistema modular.",
     ogTitulo: "Tu planilla tuvo una buena vida. Déjala descansar.",
