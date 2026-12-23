@@ -90,6 +90,91 @@ export const capturas = {
 } as const;
 
 /* -------------------------------------------------------------------------- */
+/* Versión /agente                                                             */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Textos propios de la versión /agente, donde el agente de IA es el protagonista. Mismas reglas
+ * que el resto: todo sale de lo ya confirmado en `ia` y en las preguntas frecuentes.
+ * `estado` es lo que hace la figura de partículas mientras ese paso está en pantalla.
+ */
+export const agente = {
+  seo: {
+    titulo: "Necronet ERP: la IA digita por ti",
+    descripcion:
+      "Un ERP chileno con IA que lee facturas, cruza tu catálogo y deja borradores listos para revisar. Nada se emite, se paga ni se contabiliza solo.",
+  },
+  hero: {
+    etiqueta: "ERP con IA · hecho en Chile",
+    titulo: ["La IA digita por ti.", "No firma por ti."],
+    subtitulo:
+      "Necronet ERP lee las facturas de tus proveedores, responde por tu stock y tu cobranza, y deja borradores listos. Tú revisas y decides.",
+    enlace: "Ver cómo trabaja",
+  },
+  pasosTitulo: "Así trabaja la IA de Necronet",
+  pasos: [
+    {
+      estado: "reading",
+      etiqueta: "Leyendo",
+      titulo: "Lee la factura que te mandaron",
+      texto: "Sube el PDF o una foto, incluso desde la cámara del teléfono. De ahí saca los datos y arma el borrador.",
+      datos: ["Número", "Tipo de documento", "Fechas", "Moneda", "Plazo de pago", "Líneas"],
+    },
+    {
+      estado: "research",
+      etiqueta: "Buscando",
+      titulo: "Reconoce al proveedor por su RUT",
+      texto: "Lo busca entre los tuyos y cruza cada línea de la factura con tu catálogo. Tú revisas el borrador antes de emitirlo.",
+    },
+    {
+      estado: "analyse",
+      etiqueta: "Analizando",
+      titulo: "Te dice dónde hay plata en juego",
+      texto:
+        "En el panel contable comenta los impuestos que ya calculó el sistema. No calcula por su cuenta ni inventa cifras.",
+    },
+    {
+      estado: "speaking",
+      etiqueta: "Respondiendo",
+      titulo: "Contesta lo que le preguntes",
+      texto:
+        "Conecta tu asistente de siempre y pregúntale por el stock bajo, la cobranza pendiente o la propuesta de F29.",
+      datos: ["Claude", "ChatGPT", "Claude Code", "Cursor", "VS Code"],
+    },
+    {
+      estado: "asleep",
+      etiqueta: "Esperando",
+      titulo: "Y después te espera",
+      texto: "Nada se emite, se paga ni se contabiliza solo. El borrador descansa en paz hasta que alguien lo revisa.",
+    },
+  ] satisfies { estado: string; etiqueta: string; titulo: string; texto: string; datos?: string[] }[],
+  limites: {
+    etiqueta: "Quién manda",
+    titulo: "Hace el trabajo. Las decisiones son tuyas.",
+    columnas: [
+      {
+        titulo: "Lo que hace la IA",
+        items: [
+          "Arma el borrador de la factura del proveedor",
+          "Prepara borradores de cotizaciones y órdenes de compra",
+          "Consulta stock, cobranza, resultados y propuesta de F29",
+          "Comenta los impuestos que calculó el sistema",
+        ],
+      },
+      {
+        titulo: "Lo que queda en tus manos",
+        items: [
+          "Emitir, pagar y contabilizar",
+          "Presentar el F29, tú o tu contador",
+          "Definir qué puede ver: usa los permisos de tu usuario",
+          "Revisar qué hizo cada aplicación y desconectarla",
+        ],
+      },
+    ],
+  },
+};
+
+/* -------------------------------------------------------------------------- */
 /* Hero                                                                        */
 /* -------------------------------------------------------------------------- */
 
