@@ -17,6 +17,7 @@ export const solicitudDemoSchema = z.object({
   email: z.email("Ingresa un correo válido").max(200),
   telefono: z.string().trim().max(30, "Máximo 30 caracteres").optional().default(""),
   empleados: z.enum(demo.rangosEmpleados, { error: "Elige un rango" }),
+  plan: z.string().trim().max(40).optional().default(""),
   modulos: z.array(z.enum(ids)).max(ids.length).default([]),
   // Honeypot: los humanos no ven este campo.
   sitio: z.string().max(0).optional().default(""),

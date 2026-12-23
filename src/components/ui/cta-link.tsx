@@ -33,16 +33,19 @@ export function CtaLink({
   children = site.ctaTexto,
   variante = "primario",
   className,
+  onClick,
 }: {
   href?: string;
   children?: React.ReactNode;
   variante?: Variante;
   className?: string;
+  onClick?: () => void;
 }) {
   const externo = /^https?:\/\//.test(href);
   return (
     <a
       href={href}
+      onClick={onClick}
       {...(externo ? { target: "_blank", rel: "noopener" } : {})}
       className={cn(variantes[variante], "pl-4", className)}
     >

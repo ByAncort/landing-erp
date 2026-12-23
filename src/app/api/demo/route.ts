@@ -1,12 +1,23 @@
 import { z } from "zod";
 import { solicitudDemoSchema } from "@/lib/demo-schema";
+import { ERP_API_URL } from "@/lib/planes";
+
+const MAX_BYTES = 10_000;
 
 /**
- * Recibe las solicitudes de demo.
- * Reenvía cada solicitud a DEMO_WEBHOOK_URL (CRM, n8n, Make, Zapier, Slack, etc.).
- * [pendiente] definir el destino real de los leads.
+ * Recibe las solicitudes de demo y las registra en el ERP, donde quedan en Plataforma >
+ * Solicitudes de demo. Si el ERP no las guarda, el formulario muestra el error.
  */
 export async function POST(request: Request) {
+  // Exigir JSON obliga al navegador a pedir permiso (CORS) antes de enviar desde otro sitio, y aquí no
+  // se concede: así una página ajena no puede usar a sus visitas para mandar solicitudes.
+  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+    return Response.json({ ok: false, error: "Solicitud inválida" }, { status: 415 });
+  }
+  if (Number(request.headers.get("content-length") ?? 0) > MAX_BYTES) {
+    return Response.json({ ok: false, error: "Solicitud inválida" }, { status: 413 });
+  }
+
   let cuerpo: unknown;
   try {
     cuerpo = await request.json();
@@ -22,42 +33,30 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "Revisa los campos marcados", errores }, { status: 422 });
   }
 
-  const { nombre, empresa, cargo, email, telefono, empleados, modulos } = resultado.data;
-  const payload = {
-    nombre,
-    empresa,
-    cargo,
-    email,
-    telefono,
-    empleados,
-    modulos,
-    origen: "landing-necronet-erp",
-    recibidoEn: new Date().toISOString(),
-  };
-  const webhook = process.env.DEMO_WEBHOOK_URL;
-
-  if (!webhook) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[demo] Solicitud recibida (sin DEMO_WEBHOOK_URL configurado):", payload);
-      return Response.json({ ok: true });
-    }
-    console.error("[demo] DEMO_WEBHOOK_URL no está configurado; la solicitud no se guardó.");
-    return Response.json(
-      { ok: false, error: "No pudimos registrar tu solicitud. Intenta de nuevo más tarde." },
-      { status: 503 },
-    );
-  }
+  const { nombre, empresa, cargo, email, telefono, empleados, plan, modulos } = resultado.data;
 
   try {
-    const respuesta = await fetch(webhook, {
+    const respuesta = await fetch(`${ERP_API_URL}/public/demo-requests`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(8000),
+      headers: {
+        "Content-Type": "application/json",
+        "X-Landing-Key": process.env.LANDING_API_KEY ?? "",
+        // La fija el nginx del host con la IP de la conexión, así que el visitante no puede inventarla.
+        "X-Visitor-IP": request.headers.get("x-real-ip") ?? "",
+      },
+      body: JSON.stringify({ nombre, empresa, cargo, email, telefono, empleados, plan, modulos }),
+      // El ERP avisa por correo antes de responder: se le da más margen que a una consulta.
+      signal: AbortSignal.timeout(20000),
     });
-    if (!respuesta.ok) throw new Error(`Webhook respondió ${respuesta.status}`);
+    if (respuesta.status === 429) {
+      return Response.json(
+        { ok: false, error: "Ya recibimos varias solicitudes. Intenta de nuevo más tarde." },
+        { status: 429 },
+      );
+    }
+    if (!respuesta.ok) throw new Error(`El ERP respondió ${respuesta.status}`);
   } catch (error) {
-    console.error("[demo] Error al reenviar la solicitud:", error);
+    console.error("[demo] No se pudo registrar la solicitud en el ERP:", error);
     return Response.json(
       { ok: false, error: "No pudimos registrar tu solicitud. Intenta de nuevo en unos minutos." },
       { status: 502 },

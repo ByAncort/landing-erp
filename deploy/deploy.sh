@@ -8,8 +8,9 @@ DOMINIO=necronet.cl
 DISPONIBLE=/etc/nginx/sites-available/$DOMINIO
 ACTIVO=/etc/nginx/sites-enabled/$DOMINIO
 
-[ -f .env ] || printf 'NEXT_PUBLIC_SITE_URL=https://%s\nNEXT_PUBLIC_CTA_URL=\nDEMO_WEBHOOK_URL=\n' "$DOMINIO" > .env
-grep -qE '^DEMO_WEBHOOK_URL=.+' .env || echo "Aviso: sin DEMO_WEBHOOK_URL en .env, el formulario de demo responde error."
+[ -f .env ] || printf 'NEXT_PUBLIC_SITE_URL=https://%s\nNEXT_PUBLIC_CTA_URL=\nERP_API_URL=\nLANDING_API_KEY=\n' "$DOMINIO" > .env
+
+grep -qE '^LANDING_API_KEY=.+' .env || echo "Aviso: sin LANDING_API_KEY en .env (la misma del ERP), el formulario de demo responde error."
 
 docker compose up -d --build --wait
 

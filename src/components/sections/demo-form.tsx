@@ -16,15 +16,18 @@ const campoBase =
   "mt-2 block h-12 w-full rounded-xl border border-line-strong bg-canvas px-4 text-base text-ink placeholder:text-ink-mute transition-colors duration-700 ease-fluid hover:border-ink-soft focus:border-accent focus:outline-none aria-[invalid=true]:border-red-600";
 
 export function DemoForm({
+  planes,
   modulos,
   rangos,
   aviso,
 }: {
+  /** Planes publicados en el ERP. Sin planes, se pregunta por módulos. */
+  planes: { codigo: string; nombre: string }[];
   modulos: { id: ModuloId; nombre: string }[];
   rangos: readonly string[];
   aviso: string;
 }) {
-  const { seleccion, alternar } = useModulos();
+  const { seleccion, alternar, plan, elegirPlan } = useModulos();
   const [estado, setEstado] = useState<Estado>({ tipo: "inicial" });
   const [errores, setErrores] = useState<Errores>({});
   const confirmacion = useRef<HTMLDivElement>(null);
@@ -44,6 +47,7 @@ export function DemoForm({
       email: datos.get("email"),
       telefono: datos.get("telefono") ?? "",
       empleados: datos.get("empleados"),
+      plan,
       modulos: [...seleccion],
       sitio: datos.get("sitio") ?? "",
     };
@@ -141,29 +145,55 @@ export function DemoForm({
         </Campo>
       </div>
 
-      <fieldset className="mt-8">
-        <legend className="text-sm font-semibold text-ink">
-          Módulos de interés <span className="font-normal text-ink-mute">(opcional)</span>
-        </legend>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {modulos.map((m) => {
-            const marcado = seleccion.has(m.id);
-            return (
-              <label
-                key={m.id}
-                className={cn(
-                  "press flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
-                  marcado ? "border-brand bg-brand/15 text-ink" : "border-line-strong text-ink-soft hover:text-ink",
-                )}
-              >
-                <input type="checkbox" name="modulos" value={m.id} checked={marcado} onChange={() => alternar(m.id)} className="sr-only" />
-                {marcado && <Check aria-hidden="true" weight="bold" className="size-3 text-accent" />}
-                {m.nombre}
-              </label>
-            );
-          })}
-        </div>
-      </fieldset>
+      {planes.length > 0 && (
+        <fieldset className="mt-8">
+          <legend className="text-sm font-semibold text-ink">Plan de interés</legend>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {[...planes, { codigo: "", nombre: "Todavía no lo sé" }].map((p) => {
+              const marcado = plan === p.codigo;
+              return (
+                <label
+                  key={p.codigo}
+                  className={cn(
+                    "press flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
+                    marcado ? "border-brand bg-brand/15 text-ink" : "border-line-strong text-ink-soft hover:text-ink",
+                  )}
+                >
+                  <input type="radio" name="plan" value={p.codigo} checked={marcado} onChange={() => elegirPlan(p.codigo)} className="sr-only" />
+                  {marcado && <Check aria-hidden="true" weight="bold" className="size-3 text-accent" />}
+                  {p.nombre}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
+
+      {planes.length === 0 && (
+        <fieldset className="mt-8">
+          <legend className="text-sm font-semibold text-ink">
+            Módulos de interés <span className="font-normal text-ink-mute">(opcional)</span>
+          </legend>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {modulos.map((m) => {
+              const marcado = seleccion.has(m.id);
+              return (
+                <label
+                  key={m.id}
+                  className={cn(
+                    "press flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2 text-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent",
+                    marcado ? "border-brand bg-brand/15 text-ink" : "border-line-strong text-ink-soft hover:text-ink",
+                  )}
+                >
+                  <input type="checkbox" name="modulos" value={m.id} checked={marcado} onChange={() => alternar(m.id)} className="sr-only" />
+                  {marcado && <Check aria-hidden="true" weight="bold" className="size-3 text-accent" />}
+                  {m.nombre}
+                </label>
+              );
+            })}
+          </div>
+        </fieldset>
+      )}
 
       {/* Honeypot */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

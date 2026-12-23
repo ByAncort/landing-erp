@@ -8,7 +8,8 @@ services:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Falta NEXT_PUBLIC_SITE_URL en .env}
         NEXT_PUBLIC_CTA_URL: ${NEXT_PUBLIC_CTA_URL:-}
     environment:
-      DEMO_WEBHOOK_URL: ${DEMO_WEBHOOK_URL:-}
+      ERP_API_URL: ${ERP_API_URL:-}
+      LANDING_API_KEY: ${LANDING_API_KEY:-}
     # Solo local: hacia internet publica el nginx del host. El ERP ya usa 8080, 9000, 9090 y 3001.
     ports:
       - "127.0.0.1:${LANDING_PORT:-3100}:3000"

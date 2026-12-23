@@ -3,16 +3,21 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { ModuloId } from "@/content/site";
 
-/** Módulos elegidos en "Precios", compartidos con el formulario de demo. */
+/** Plan o módulos elegidos en "Precios", compartidos con el formulario de demo. */
 type Ctx = {
   seleccion: ReadonlySet<ModuloId>;
   alternar: (id: ModuloId) => void;
+  /** Código del plan; vacío si todavía no elige. */
+  plan: string;
+  elegirPlan: (codigo: string) => void;
 };
 
 const ModulosContext = createContext<Ctx | null>(null);
 
 export function ModulosProvider({ children }: { children: React.ReactNode }) {
   const [seleccion, setSeleccion] = useState<ReadonlySet<ModuloId>>(() => new Set());
+
+  const [plan, elegirPlan] = useState("");
 
   const alternar = useCallback((id: ModuloId) => {
     setSeleccion((prev) => {
@@ -23,7 +28,7 @@ export function ModulosProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const value = useMemo(() => ({ seleccion, alternar }), [seleccion, alternar]);
+  const value = useMemo(() => ({ seleccion, alternar, plan, elegirPlan }), [seleccion, alternar, plan]);
   return <ModulosContext value={value}>{children}</ModulosContext>;
 }
 

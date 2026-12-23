@@ -1,9 +1,11 @@
 import { DemoForm } from "@/components/sections/demo-form";
 import { Etiqueta } from "@/components/ui/section-heading";
 import { demo, modulosContratables, site } from "@/content/site";
+import { obtenerPlanes } from "@/lib/planes";
 import { reveal } from "@/lib/reveal";
 
-export function Demo() {
+export async function Demo() {
+  const planes = await obtenerPlanes();
   const agendaExterna = /^https?:\/\//.test(site.ctaUrl);
 
   return (
@@ -35,6 +37,7 @@ export function Demo() {
         </div>
 
         <DemoForm
+          planes={planes.map(({ codigo, nombre }) => ({ codigo, nombre }))}
           modulos={modulosContratables.map(({ id, nombre }) => ({ id, nombre }))}
           rangos={demo.rangosEmpleados}
           aviso={demo.aviso}

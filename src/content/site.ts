@@ -48,14 +48,16 @@ export const site = {
       "Necronet ERP: inventario, ventas, compras, contabilidad e impuestos en un solo sistema, hecho en Chile.",
   },
 
-  // [pendiente] datos legales y de contacto. Lo que quede en null no se muestra.
+  // Los mismos datos que publican los documentos legales del ERP (app.legal en su application.yaml),
+  // tomados del certificado del Registro de Empresas y Sociedades. Si cambian, cambia ambos.
   legal: {
-    razonSocial: null as string | null,
-    rut: null as string | null,
-    direccion: null as string | null,
+    razonSocial: "NecroNet SpA" as string | null,
+    rut: "78.537.934-9" as string | null,
+    direccion: "Lo Prado, Región Metropolitana de Santiago" as string | null,
   },
+  // [pendiente] teléfono y redes. Lo que quede en null no se muestra.
   contacto: {
-    email: null as string | null,
+    email: "necronet.cl@gmail.com" as string | null,
     telefono: null as string | null,
   },
   redes: [] as { nombre: string; url: string }[],
@@ -549,12 +551,15 @@ export const implementacion = {
 /* Precios                                                                     */
 /* -------------------------------------------------------------------------- */
 
-// [pendiente] precios públicos. Mientras tanto: cotización según módulos.
+// Los planes y sus precios vienen del ERP (Plataforma > Planes, "Mostrar en la landing"): ver
+// src/lib/planes.ts. Sin ninguno publicado se muestra la cotización según módulos.
 export const precios = {
   etiqueta: "Precios",
   titulo: "Pagas por los módulos que usas",
   texto:
     "Cada plan define qué módulos incluye y cuántos usuarios, productos, clientes y bodegas admite, con pago mensual o anual. Marca los que te interesan y te preparamos una cotización.",
+  textoPlanes:
+    "Cada plan define qué módulos incluye y cuántos usuarios, productos, clientes y bodegas admite. Elige el que te acomoda y te mostramos el sistema con ese plan.",
   cta: "Cotizar estos módulos",
 };
 
